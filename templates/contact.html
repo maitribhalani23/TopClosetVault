@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">GET IN TOUCH</span>
+    <h1>Contact Us</h1>
+    <p>We are here to help with your luxury enquiries.</p>
+</section>
+
+<section class="page-content">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h3>General Enquiries</h3>
+
+                    <p>
+                        For questions about our platform,
+                        collections and services.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h3>Consignment Enquiries</h3>
+
+                    <p>
+                        Learn about the process of selling
+                        your pre-owned designer products.
+                    </p>
+
+                    <a href="{% url 'consignment' %}"
+                       class="premium-btn">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

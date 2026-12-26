@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ product.name }} | TopClosetVault
+{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">PRODUCT DETAILS</span>
+    <h1>{{ product.name }}</h1>
+</section>
+
+<section class="page-content">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <img src="{% static product.image %}"
+                     alt="{{ product.name }}"
+                     class="detail-image">
+
+            </div>
+
+            <div class="col-md-6">
+                <div class="detail-content">
+
+                    <span class="product-brand">
+                        {{ product.brand }}
+                    </span>
+
+                    <h2>{{ product.name }}</h2>
+
+                    <p>Condition: {{ product.condition }}</p>
+
+                    <p class="product-price">
+                        ₹{{ product.price }}
+                    </p>
+
+                    <a href="{% url 'collection' category %}"
+                       class="premium-btn">
+                        ← Back to Collection
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

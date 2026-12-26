@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Consignment | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">CONSIGN WITH US</span>
+    <h1>How Consignment Works</h1>
+    <p>Give your luxury products a second life.</p>
+</section>
+
+<section class="page-content">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <span class="eyebrow">STEP 01</span>
+                    <h3>Submit Enquiry</h3>
+
+                    <p>
+                        Share the details of your
+                        pre-owned designer product.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <span class="eyebrow">STEP 02</span>
+                    <h3>Authentication</h3>
+
+                    <p>
+                        The product is reviewed for
+                        authenticity and condition.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-card">
+                    <span class="eyebrow">STEP 03</span>
+                    <h3>List for Resale</h3>
+
+                    <p>
+                        Approved products can be
+                        listed on the marketplace.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{% url 'contact' %}"
+               class="premium-btn">
+                Contact Us
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

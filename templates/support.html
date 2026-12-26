@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Customer Support | TopClosetVault{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">CUSTOMER CARE</span>
+    <h1>Customer Support</h1>
+    <p>How can we help you today?</p>
+</section>
+
+<section class="page-content">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h3>Product Information</h3>
+                    <p>
+                        Learn about our designer
+                        product collections.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h3>Authenticity</h3>
+                    <p>
+                        Understand the product
+                        authentication process.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h3>Order Assistance</h3>
+                    <p>
+                        Get help with order-related
+                        questions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="info-card">
+                    <h3>Consignment Support</h3>
+                    <p>
+                        Learn how to submit a
+                        designer product for resale.
+                    </p>
+
+                    <a href="{% url 'consignment' %}"
+                       class="premium-btn">
+                        View Process
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

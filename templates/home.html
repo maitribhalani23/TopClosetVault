@@ -1,20 +1,168 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+{% extends 'base.html' %}
+{% load static %}
 
-    <title>TopClosetVault</title>
-</head>
-<body>
+{% block title %}Home | TopClosetVault{% endblock %}
 
-    <h1>Welcome to TopClosetVault</h1>
+{% block content %}
 
-    <p>
-        Luxury Designer Products and
-        Authentic Pre-Owned Fashion Platform.
-    </p>
+<section class="premium-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
 
-</body>
-</html>
+            <div class="col-lg-6">
+                <span class="eyebrow">
+                    THE LUXURY RESALE COLLECTION
+                </span>
+
+                <h1>Luxury deserves a second life.</h1>
+
+                <p>
+                    Discover carefully curated, authenticated
+                    pre-owned designer fashion.
+                </p>
+
+                <a href="#featured" class="premium-btn">
+                    Explore Collections →
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="{% static 'images/handbag.jpg' %}"
+                     class="hero-image"
+                     alt="Luxury designer handbag">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="collection-section" id="featured">
+    <div class="container">
+
+        <div class="collection-heading">
+            <span class="eyebrow">CURATED FOR YOU</span>
+            <h2>Explore Our Collections</h2>
+            <p>Discover timeless designer pieces.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Designer Handbags -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <a href="{% url 'collection' 'handbags' %}"
+                   class="collection-link">
+
+                    <div class="luxury-card">
+
+                        <img src="{% static 'images/handbag.jpg' %}"
+                             alt="Designer handbags">
+
+                        <div class="card-content">
+                            <h3>Designer Handbags</h3>
+                            <p>Timeless accessories</p>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Luxury Watches -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <a href="{% url 'collection' 'watches' %}"
+                   class="collection-link">
+
+                    <div class="luxury-card">
+
+                        <img src="{% static 'images/watch.jpg' %}"
+                             alt="Luxury watches">
+
+                        <div class="card-content">
+                            <h3>Luxury Watches</h3>
+                            <p>Exceptional timepieces</p>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Designer Clothing -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <a href="{% url 'collection' 'clothing' %}"
+                   class="collection-link">
+
+                    <div class="luxury-card">
+
+                        <img src="{% static 'images/clothing.jpg' %}"
+                             alt="Designer clothing">
+
+                        <div class="card-content">
+                            <h3>Designer Clothing</h3>
+                            <p>Elevated fashion</p>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Luxury Footwear -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <a href="{% url 'collection' 'footwear' %}"
+                   class="collection-link">
+
+                    <div class="luxury-card">
+
+                        <img src="{% static 'images/footwear.jpg' %}"
+                             alt="Luxury footwear">
+
+                        <div class="card-content">
+                            <h3>Luxury Footwear</h3>
+                            <p>Signature styles</p>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="sell-section">
+    <div class="container text-center">
+
+        <span class="eyebrow">CONSIGN WITH US</span>
+
+        <h2>Give Luxury a New Chapter</h2>
+
+        <p>
+            Discover how to resell your pre-owned
+            designer products.
+        </p>
+
+        <a href="{% url 'consignment' %}"
+           class="premium-btn">
+
+            How Consignment Works →
+
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}
