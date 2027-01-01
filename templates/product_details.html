@@ -1,5 +1,4 @@
 {% extends 'base.html' %}
-{% load static %}
 
 {% block title %}
 {{ product.name }} | TopClosetVault
@@ -7,162 +6,485 @@
 
 {% block content %}
 
+<style>
+
+    /* ==============================
+       PRODUCT DETAILS LAYOUT
+    ============================== */
+
+    .product-detail-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 35px;
+        align-items: start;
+    }
+
+    /* ==============================
+       PRODUCT GALLERY
+    ============================== */
+
+    .product-gallery {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* ==============================
+       MAIN PRODUCT IMAGE
+    ============================== */
+
+    .main-image-container {
+        width: 100%;
+        height: 450px;
+        background-color: #f0ede7;
+        border: 1px solid #ded8ce;
+        border-radius: 12px;
+        overflow: hidden;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .main-product-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    /* ==============================
+       THUMBNAIL GALLERY
+    ============================== */
+
+    .thumbnail-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .thumbnail-button {
+        width: 85px;
+        height: 85px;
+        padding: 4px;
+
+        border: 2px solid #ded8ce;
+        border-radius: 8px;
+
+        background: #ffffff;
+        cursor: pointer;
+        overflow: hidden;
+
+        transition: all 0.2s ease;
+    }
+
+    .thumbnail-button img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 4px;
+    }
+
+    .thumbnail-button:hover {
+        border-color: #b58b46;
+        transform: translateY(-2px);
+    }
+
+    .thumbnail-button.active {
+        border-color: #b58b46;
+        box-shadow: 0 0 0 1px #b58b46;
+    }
+
+    /* ==============================
+       PRODUCT INFORMATION
+    ============================== */
+
+    .product-detail-info {
+        background: #ffffff;
+        border: 1px solid #ded8ce;
+        border-radius: 12px;
+        padding: 25px;
+        min-width: 0;
+    }
+
+    .detail-brand {
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #b58b46;
+        font-weight: 600;
+    }
+
+    .product-detail-info h2 {
+        font-size: 28px;
+        margin-top: 8px;
+        margin-bottom: 12px;
+        color: #28241f;
+    }
+
+    .detail-price {
+        font-size: 25px;
+        font-weight: bold;
+        color: #28241f;
+        margin-bottom: 15px;
+    }
+
+    .product-detail-info h4 {
+        font-size: 19px;
+        margin-top: 20px;
+        margin-bottom: 12px;
+        color: #28241f;
+    }
+
+    .product-detail-info p {
+        line-height: 1.6;
+        margin-bottom: 10px;
+    }
+
+    .product-detail-info hr {
+        border: none;
+        border-top: 1px solid #ded8ce;
+        margin: 20px 0;
+    }
+
+    /* ==============================
+       STOCK STATUS
+    ============================== */
+
+    .stock-available {
+        color: #23833b;
+        font-weight: bold;
+    }
+
+    .stock-unavailable {
+        color: #c62828;
+        font-weight: bold;
+    }
+
+    /* ==============================
+       IMAGE NOT AVAILABLE
+    ============================== */
+
+    .image-placeholder {
+        color: #777777;
+        font-size: 15px;
+    }
+
+    /* ==============================
+       MOBILE RESPONSIVE
+    ============================== */
+
+    @media (max-width: 768px) {
+
+        .product-detail-layout {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .main-image-container {
+            height: 350px;
+        }
+
+        .product-detail-info {
+            padding: 18px;
+        }
+
+        .product-detail-info h2 {
+            font-size: 23px;
+        }
+
+        .thumbnail-button {
+            width: 65px;
+            height: 65px;
+        }
+
+        .thumbnail-gallery {
+            gap: 8px;
+        }
+    }
+
+    @media (max-width: 480px) {
+
+        .main-image-container {
+            height: 280px;
+        }
+
+        .detail-price {
+            font-size: 21px;
+        }
+
+        .thumbnail-button {
+            width: 55px;
+            height: 55px;
+        }
+    }
+
+</style>
+
+
+<!-- ==============================
+     PRODUCT PAGE HEADING
+============================== -->
+
 <section class="page-heading">
 
-    <span class="eyebrow">PRODUCT DETAILS</span>
+    <span class="eyebrow">
+        PRODUCT DETAILS
+    </span>
 
     <h1>{{ product.name }}</h1>
 
 </section>
 
+
+<!-- ==============================
+     PRODUCT DETAILS SECTION
+============================== -->
+
 <section class="page-content">
 
     <div class="container">
 
-        <div class="row g-4">
+        <div class="product-detail-layout">
 
-            <!-- Single Product Image -->
+            <!-- LEFT SIDE: PRODUCT GALLERY -->
 
-            <div class="col-md-6">
+            <div class="product-gallery">
 
-                {% if primary_image %}
+                <!-- MAIN PRODUCT IMAGE -->
 
-                    <img src="{{ primary_image.image.url }}"
-                         alt="{{ product.name }}"
-                         class="detail-image">
+                <div class="main-image-container">
 
-                {% else %}
+                    {% if primary_image and primary_image.image %}
 
-                    <p>Image not available.</p>
-
-                {% endif %}
-
-            </div>
-
-            <!-- Product Information -->
-
-            <div class="col-md-6">
-
-                <div class="detail-content">
-
-                    <span class="product-brand">
-                        {{ product.designer }}
-                    </span>
-
-                    <h2>{{ product.name }}</h2>
-
-                    <p class="product-price">
-                        ₹{{ product.price }}
-                    </p>
-
-                    <hr>
-
-                    <h4>Product Description</h4>
-
-                    <p>{{ product.description }}</p>
-
-                    <hr>
-
-                    <h4>Product Information</h4>
-
-                    <p>
-                        <strong>Designer:</strong>
-                        {{ product.designer }}
-                    </p>
-
-                    <p>
-                        <strong>Category:</strong>
-                        {{ product.category.name }}
-                    </p>
-
-                    <p>
-                        <strong>Product Type:</strong>
-                        {{ product.product_type }}
-                    </p>
-
-                    <p>
-                        <strong>Product Code:</strong>
-                        {{ product.product_code }}
-                    </p>
-
-                    <p>
-                        <strong>Condition:</strong>
-                        {{ product.condition }}
-                    </p>
-
-                    {% if product.size %}
-                        <p>
-                            <strong>Size:</strong>
-                            {{ product.size }}
-                        </p>
-                    {% endif %}
-
-                    {% if product.color %}
-                        <p>
-                            <strong>Color:</strong>
-                            {{ product.color }}
-                        </p>
-                    {% endif %}
-
-                    {% if product.material %}
-                        <p>
-                            <strong>Material:</strong>
-                            {{ product.material }}
-                        </p>
-                    {% endif %}
-
-                    {% if product.model %}
-                        <p>
-                            <strong>Model:</strong>
-                            {{ product.model }}
-                        </p>
-                    {% endif %}
-
-                    {% if product.year %}
-                        <p>
-                            <strong>Year:</strong>
-                            {{ product.year }}
-                        </p>
-                    {% endif %}
-
-                    {% if product.included_accessories %}
-                        <p>
-                            <strong>Included Accessories:</strong>
-                            {{ product.included_accessories }}
-                        </p>
-                    {% endif %}
-
-                    {% if product.condition_notes %}
-                        <p>
-                            <strong>Condition Notes:</strong>
-                            {{ product.condition_notes }}
-                        </p>
-                    {% endif %}
-
-                    {% if product.in_stock %}
-
-                        <p style="color: green;">
-                            In Stock
-                        </p>
+                        <img
+                            id="mainProductImage"
+                            src="{{ primary_image.image.url }}"
+                            alt="{{ product.name }}"
+                            class="main-product-image"
+                        >
 
                     {% else %}
 
-                        <p style="color: red;">
-                            Out of Stock
+                        <p class="image-placeholder">
+                            Image not available
                         </p>
 
                     {% endif %}
 
-                    <hr>
+                </div>
 
-                    <a href="{% url 'collection' category %}"
-                       class="premium-btn">
 
-                        ← Back to Collection
+                <!-- THUMBNAIL IMAGES -->
 
-                    </a>
+                <div class="thumbnail-gallery">
+
+                    {% for image in images %}
+
+                        {% if image.image %}
+
+                            <button
+                                type="button"
+
+                                class="thumbnail-button {% if image == primary_image %}active{% endif %}"
+
+                                data-image="{{ image.image.url }}"
+
+                                aria-label="View product image {{ forloop.counter }}"
+
+                                aria-pressed="{% if image == primary_image %}true{% else %}false{% endif %}"
+                            >
+
+                                <img
+                                    src="{{ image.image.url }}"
+                                    alt="{{ product.name }} image {{ forloop.counter }}"
+                                >
+
+                            </button>
+
+                        {% endif %}
+
+                    {% endfor %}
 
                 </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE: PRODUCT INFORMATION -->
+
+            <div class="product-detail-info">
+
+                <span class="detail-brand">
+                    {{ product.designer }}
+                </span>
+
+                <h2>{{ product.name }}</h2>
+
+                <p class="detail-price">
+                    ₹{{ product.price }}
+                </p>
+
+                <hr>
+
+
+                <!-- PRODUCT DESCRIPTION -->
+
+                <h4>Product Description</h4>
+
+                <p>
+                    {{ product.description }}
+                </p>
+
+                <hr>
+
+
+                <!-- PRODUCT INFORMATION -->
+
+                <h4>Product Information</h4>
+
+                <p>
+                    <strong>Designer:</strong>
+                    {{ product.designer }}
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    {{ product.category.name }}
+                </p>
+
+                <p>
+                    <strong>Product Type:</strong>
+                    {{ product.product_type }}
+                </p>
+
+                <p>
+                    <strong>Product Code:</strong>
+                    {{ product.product_code }}
+                </p>
+
+                <p>
+                    <strong>Condition:</strong>
+                    {{ product.condition }}
+                </p>
+
+
+                <!-- SIZE -->
+
+                {% if product.size %}
+
+                    <p>
+                        <strong>Size:</strong>
+                        {{ product.size }}
+                    </p>
+
+                {% endif %}
+
+
+                <!-- COLOR -->
+
+                {% if product.color %}
+
+                    <p>
+                        <strong>Color:</strong>
+                        {{ product.color }}
+                    </p>
+
+                {% endif %}
+
+
+                <!-- MATERIAL -->
+
+                {% if product.material %}
+
+                    <p>
+                        <strong>Material:</strong>
+                        {{ product.material }}
+                    </p>
+
+                {% endif %}
+
+
+                <!-- MODEL -->
+
+                {% if product.model %}
+
+                    <p>
+                        <strong>Model:</strong>
+                        {{ product.model }}
+                    </p>
+
+                {% endif %}
+
+
+                <!-- YEAR -->
+
+                {% if product.year %}
+
+                    <p>
+                        <strong>Year:</strong>
+                        {{ product.year }}
+                    </p>
+
+                {% endif %}
+
+
+                <!-- INCLUDED ACCESSORIES -->
+
+                {% if product.included_accessories %}
+
+                    <p>
+                        <strong>Included Accessories:</strong>
+                        {{ product.included_accessories }}
+                    </p>
+
+                {% endif %}
+
+
+                <!-- CONDITION NOTES -->
+
+                {% if product.condition_notes %}
+
+                    <p>
+                        <strong>Condition Notes:</strong>
+                        {{ product.condition_notes }}
+                    </p>
+
+                {% endif %}
+
+
+                <!-- STOCK STATUS -->
+
+                {% if product.in_stock %}
+
+                    <p class="stock-available">
+                        In Stock
+                    </p>
+
+                {% else %}
+
+                    <p class="stock-unavailable">
+                        Out of Stock
+                    </p>
+
+                {% endif %}
+
+                <hr>
+
+
+                <!-- BACK BUTTON -->
+
+                <a
+                    href="{% url 'collection' category %}"
+                    class="premium-btn"
+                >
+
+                    ← Back to Collection
+
+                </a>
 
             </div>
 
@@ -171,5 +493,52 @@
     </div>
 
 </section>
+
+
+<!-- ==============================
+     IMAGE GALLERY JAVASCRIPT
+============================== -->
+
+<script>
+
+    document.querySelectorAll('.thumbnail-button')
+        .forEach(function(button) {
+
+            button.addEventListener('click', function() {
+
+                const mainImage = document.getElementById(
+                    'mainProductImage'
+                );
+
+                if (mainImage) {
+
+                    mainImage.src = this.dataset.image;
+
+                }
+
+                document.querySelectorAll('.thumbnail-button')
+                    .forEach(function(item) {
+
+                        item.classList.remove('active');
+
+                        item.setAttribute(
+                            'aria-pressed',
+                            'false'
+                        );
+
+                    });
+
+                this.classList.add('active');
+
+                this.setAttribute(
+                    'aria-pressed',
+                    'true'
+                );
+
+            });
+
+        });
+
+</script>
 
 {% endblock %}
