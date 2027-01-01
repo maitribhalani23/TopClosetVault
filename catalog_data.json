@@ -1,0 +1,594 @@
+[
+{
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+        "name": "Designer Handbags",
+        "slug": "handbags"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+        "name": "Luxury Watches",
+        "slug": "watches"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+        "name": "Designer Clothing",
+        "slug": "clothing"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 4,
+    "fields": {
+        "name": "Luxury Footwear",
+        "slug": "footwear"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 1,
+    "fields": {
+        "name": "Ferragamo Hug Handbag",
+        "designer": "Ferragamo",
+        "category": 1,
+        "product_type": "Handbag",
+        "description": "Elegant pre-owned designer handbag crafted from smooth cognac calfskin leather, featuring a handwoven braided top handle, asymmetrical wraparound straps with signature gold-tone Gancini turn-lock clasps, and a whipstitched key fob charm.",
+        "condition": "Excellent",
+        "price": "125000.00",
+        "product_code": "TCV-HB-002",
+        "size": "31.5 cm",
+        "color": "Cognac Brown",
+        "material": "Genuine Calfskin Leather",
+        "model": "Hug Top-Handle Bag",
+        "year": 2024,
+        "included_accessories": "Dust bag, detachable shoulder strap, whipstitched key fob",
+        "condition_notes": "Minimal signs of gentle handling; smooth leather exterior retains structured silhouette with clean interior lining and bright gold-tone hardware showing negligible hairline wear.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T07:46:49.262Z",
+        "updated_at": "2027-01-01T15:55:58.125Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+        "name": "Audemars Piguet Royal Oak",
+        "designer": "Audemars Piguet",
+        "category": 2,
+        "product_type": "Automatic Wristwatch",
+        "description": "Luxury pre-owned Swiss timepiece crafted from brushed and polished stainless steel, featuring an octagonal bezel with eight hexagonal screws, a blue waffle-patterned dial with luminescent baton markers, a date window at 3 o'clock, an exhibition sapphire caseback, and an integrated steel bracelet.",
+        "condition": "Like New",
+        "price": "150000.00",
+        "product_code": "TCV-WT-006",
+        "size": "41 mm case diamete",
+        "color": "Silver and Green",
+        "material": "Stainless Steel",
+        "model": "Royal Oak Selfwinding",
+        "year": 2022,
+        "included_accessories": "Original presentation box, warranty card, manual, extra links",
+        "condition_notes": "Crisp brushed bevels on the octagonal bezel and integrated bracelet with negligible hairline marks; scratch-free sapphire crystal and exhibition back showing clean automatic movement.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T07:52:45.672Z",
+        "updated_at": "2027-01-01T15:55:51.449Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+        "name": "Rejina Pyo Leila Tailored Blazer",
+        "designer": "Rejina Pyo",
+        "category": 3,
+        "product_type": "Tailored Blazer",
+        "description": "Refined pre-owned designer blazer crafted from structured beige double-face cotton-silk suiting fabric, featuring dramatic wide notched lapels, padded shoulders, vertical waist-cinching darts, full tonal lining, and an asymmetric single-button closure with Rejina Pyo's signature sculptural gold-tone ring hardware.",
+        "condition": "Excellent",
+        "price": "35000.00",
+        "product_code": "CL-002",
+        "size": "UK 8",
+        "color": "Beige",
+        "material": "Cotton-Silk Double-Face Suiting",
+        "model": "Leila Blazer",
+        "year": 2024,
+        "included_accessories": "Original designer hanger, spare signature button, garment bag",
+        "condition_notes": "Crisp structured shoulders and clean lapel edges with zero pilling or fabric snags; smooth tonal interior lining and bright gold-tone hardware showing minimal handling wear.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T07:55:55.601Z",
+        "updated_at": "2027-01-01T15:55:43.082Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+        "name": "Jimmy Choo Belinda 90 Crystal-Embellished Patent Pumps",
+        "designer": "Jimmy Choo",
+        "category": 4,
+        "product_type": "Pointed-Toe Stiletto Pumps",
+        "description": "Elegant pre-owned designer evening pumps crafted from glossy black patent calf leather, featuring a sharply pointed toe box, a sculptural crystal-embellished trim across the vamp, cushioned beige leather lining, and a slender 90 mm stiletto heel.",
+        "condition": "Good",
+        "price": "68000.00",
+        "product_code": "FW-004",
+        "size": "EU 38",
+        "color": "Black",
+        "material": "Patent Calfskin Leather, Crystal Embellishments, Leather Sole",
+        "model": "Belinda 90 Crystal-Embellished Pump",
+        "year": 2024,
+        "included_accessories": "Original designer shoebox, dust bag, spare heel tips",
+        "condition_notes": "High-shine black patent leather exterior free of scuffing; all prong-set crystals intact across the vamp trim, clean beige leather insole, and minimal wear on the outsole and stiletto heel tips.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T07:57:42.513Z",
+        "updated_at": "2027-01-01T15:55:33.031Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 5,
+    "fields": {
+        "name": "Nike Air Force 1 '07 \"Triple White\"",
+        "designer": "Nike",
+        "category": 4,
+        "product_type": "Low-Top Sneakers",
+        "description": "Iconic low-top basketball-inspired lifestyle sneakers crafted from smooth white full-grain leather with durably stitched overlays, breathable toe-box perforations, flat white laces with a metallic AF1 dubrae, a padded low-cut collar, and a foam midsole housing encapsulated Nike Air cushioning atop a pivot-circle rubber outsole.",
+        "condition": "Like New",
+        "price": "7495.00",
+        "product_code": "FW-001",
+        "size": "UK 9",
+        "color": "Triple White",
+        "material": "Full-Grain Leather Upper",
+        "model": "Air Force 1 '07 Low",
+        "year": 2024,
+        "included_accessories": "Original Nike shoebox, spare white laces, tissue paper wrap",
+        "condition_notes": "Crisp white leather upper with minimal toe-box creasing; clean padded interior lining, intact metallic AF1 lace dubrae, and bright white rubber midsole with negligible outsole tread wear.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T08:59:40.641Z",
+        "updated_at": "2027-01-01T15:55:26.924Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 6,
+    "fields": {
+        "name": "Azzi & Osta Sculptural Pleated Tulle & Sequined Couture Gown",
+        "designer": "Azzi & Osta",
+        "category": 3,
+        "product_type": "Evening Gown",
+        "description": "Dramatic pre-owned haute couture evening gown featuring a strapless architectural fan-pleated black tulle bodice, a cinched waist, a midi-length column skirt richly hand-embroidered with sequins, beads, and 3D floral appliqués, and a flowing floor-length sheer tulle overskirt train.",
+        "condition": "Like New",
+        "price": "159000.00",
+        "product_code": "DH-001",
+        "size": "Medium",
+        "color": "Black",
+        "material": "Silk Tulle, Hand-Embroidered Sequins & Organza Appliqués",
+        "model": "\"Untamed Harmonies\" Haute Couture AW 2024–2025",
+        "year": 2024,
+        "included_accessories": "Original designer garment bag, matching sheer dotted tulle opera gloves",
+        "condition_notes": "Pristine couture presentation condition; structured pleated tulle fan neckline holds crisp volume, with intact hand-sewn sequins, 3D floral embellishments, and snag-free tulle overskirt.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T09:02:42.642Z",
+        "updated_at": "2027-01-01T15:55:21.736Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 7,
+    "fields": {
+        "name": "Nixon 51-30 Chrono Watch",
+        "designer": "Nixon",
+        "category": 2,
+        "product_type": "Chronograph Wristwatch",
+        "description": "Bold pre-owned designer chronograph wristwatch crafted from gold-tone brushed and polished stainless steel, featuring a matching sunray gold dial with large applied numerals, three wide-eye chronograph subdials, a date window at 6 o'clock, a unidirectional rotating countdown bezel, and a solid 3-link stainless steel bracelet with double locking clasp.",
+        "condition": "Excellent",
+        "price": "32000.00",
+        "product_code": "TCV-WT-002",
+        "size": "51 mm case diameter",
+        "color": "Gold",
+        "material": "Stainless Steel",
+        "model": "51-30 Chrono",
+        "year": 2021,
+        "included_accessories": "Presentation box, user manual, extra bracelet links",
+        "condition_notes": "Clean hardened mineral crystal free of scratches; gold-tone stainless steel case, rotating bezel, and 3-link bracelet retain bright finish with minimal hairline surface wear.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T09:04:42.610Z",
+        "updated_at": "2027-01-01T15:55:15.896Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 8,
+    "fields": {
+        "name": "Chanel Classic 11.12 Handbag",
+        "designer": "Chanel",
+        "category": 1,
+        "product_type": "Shoulder Bag",
+        "description": "Iconic pre-owned designer shoulder bag crafted from supple black diamond-quilted lambskin leather, featuring the signature interlocking CC turn-lock closure, double-flap interior with burgundy leather lining, exterior Mona Lisa back slip pocket, and a convertible leather-woven gold-tone chain strap.",
+        "condition": "Excellent",
+        "price": "120000.00",
+        "product_code": "TCV-HB-003",
+        "size": "25.5 cm",
+        "color": "Black",
+        "material": "Genuine Lambskin Leather",
+        "model": "Classic 11.12",
+        "year": 2021,
+        "included_accessories": "Dust bag, authenticity card / microchip verification, box, care booklet",
+        "condition_notes": "Puffy, well-preserved diamond quilting with minimal creasing on the supple lambskin exterior; clean burgundy leather interior and bright gold-tone hardware showing negligible hairline wear.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T09:08:57.191Z",
+        "updated_at": "2027-01-01T16:11:29.715Z"
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 50,
+    "fields": {
+        "product": 1,
+        "image": "products/handbag1_7MWAeMi.jpg",
+        "is_primary": true
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 51,
+    "fields": {
+        "product": 1,
+        "image": "products/Ferragamo_front.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 52,
+    "fields": {
+        "product": 1,
+        "image": "products/Ferragamo_back.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 55,
+    "fields": {
+        "product": 7,
+        "image": "products/watch1_dBZR7lE.jpg",
+        "is_primary": true
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 60,
+    "fields": {
+        "product": 2,
+        "image": "products/watch2_kmwuC7w.jpg",
+        "is_primary": true
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 61,
+    "fields": {
+        "product": 2,
+        "image": "products/silver_front.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 62,
+    "fields": {
+        "product": 2,
+        "image": "products/silver_back.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 63,
+    "fields": {
+        "product": 2,
+        "image": "products/silver_side.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 64,
+    "fields": {
+        "product": 2,
+        "image": "products/silver_detail.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 65,
+    "fields": {
+        "product": 6,
+        "image": "products/clothing1_AJWr7bF.jpg",
+        "is_primary": true
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 66,
+    "fields": {
+        "product": 6,
+        "image": "products/Grown_front.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 67,
+    "fields": {
+        "product": 6,
+        "image": "products/Grown_back.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 68,
+    "fields": {
+        "product": 6,
+        "image": "products/Grown_side.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 69,
+    "fields": {
+        "product": 6,
+        "image": "products/Grown_detail.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 70,
+    "fields": {
+        "product": 3,
+        "image": "products/clothing2_pC4JVYP.jpg",
+        "is_primary": true
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 71,
+    "fields": {
+        "product": 3,
+        "image": "products/Blazer_front.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 72,
+    "fields": {
+        "product": 3,
+        "image": "products/Blazer_back.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 73,
+    "fields": {
+        "product": 3,
+        "image": "products/Blazer_side.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 74,
+    "fields": {
+        "product": 3,
+        "image": "products/Blazer_detail.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 75,
+    "fields": {
+        "product": 5,
+        "image": "products/footwear1_eCAHMsB.jpg",
+        "is_primary": true
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 76,
+    "fields": {
+        "product": 5,
+        "image": "products/Shoes_front.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 77,
+    "fields": {
+        "product": 5,
+        "image": "products/Shoes_side.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 78,
+    "fields": {
+        "product": 5,
+        "image": "products/Shoes_back.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 79,
+    "fields": {
+        "product": 5,
+        "image": "products/Shoes_detail.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 80,
+    "fields": {
+        "product": 4,
+        "image": "products/footwear2_CG2AnXB.jpg",
+        "is_primary": true
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 81,
+    "fields": {
+        "product": 4,
+        "image": "products/Heels_front.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 82,
+    "fields": {
+        "product": 4,
+        "image": "products/Heels_back.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 83,
+    "fields": {
+        "product": 4,
+        "image": "products/Heels_side.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 84,
+    "fields": {
+        "product": 4,
+        "image": "products/Heels_detail.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 85,
+    "fields": {
+        "product": 7,
+        "image": "products/Gold_front_R0k1IjF.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 86,
+    "fields": {
+        "product": 7,
+        "image": "products/Gold_back_3HUz0fE.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 89,
+    "fields": {
+        "product": 7,
+        "image": "products/Gold_side_hohfS0N.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 90,
+    "fields": {
+        "product": 7,
+        "image": "products/Gold_detail_gCYi11z.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 93,
+    "fields": {
+        "product": 1,
+        "image": "products/Ferragamo_side_zyuBErC.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 94,
+    "fields": {
+        "product": 1,
+        "image": "products/Ferragamo_detail_te0PeCz.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 95,
+    "fields": {
+        "product": 8,
+        "image": "products/handbag2_2xmNbRw.jpg",
+        "is_primary": true
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 96,
+    "fields": {
+        "product": 8,
+        "image": "products/chanel_front_SHCMARP.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 97,
+    "fields": {
+        "product": 8,
+        "image": "products/chanel_back_bYAmK8B.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 98,
+    "fields": {
+        "product": 8,
+        "image": "products/chanel_side_6LZ3BHg.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 99,
+    "fields": {
+        "product": 8,
+        "image": "products/chanel_detail_uPYtPVw.jpg",
+        "is_primary": false
+    }
+}
+]
