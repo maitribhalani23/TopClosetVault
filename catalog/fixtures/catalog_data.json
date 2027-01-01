@@ -1,0 +1,306 @@
+[
+{
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+        "name": "Designer Handbags",
+        "slug": "handbags"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+        "name": "Luxury Watches",
+        "slug": "watches"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+        "name": "Designer Clothing",
+        "slug": "clothing"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 4,
+    "fields": {
+        "name": "Luxury Footwear",
+        "slug": "footwear"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 1,
+    "fields": {
+        "name": "Hermès Birkin 30",
+        "designer": "Hermès",
+        "category": 1,
+        "product_type": "Handbag",
+        "description": "Elegant pre-owned designer handbag with premium leather craftsmanship and gold-tone hardware.",
+        "condition": "Excellent",
+        "price": "85000.00",
+        "product_code": "TCV-HB-001",
+        "size": "30 cm",
+        "color": "Beige",
+        "material": "Genuine Leather",
+        "model": "Birkin 30",
+        "year": 2022,
+        "included_accessories": "Dust bag, lock and key",
+        "condition_notes": "Minor signs of use, well maintained.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T07:46:49.262Z",
+        "updated_at": "2027-01-01T08:01:37.030Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+        "name": "Rolex Datejust",
+        "designer": "Rolex",
+        "category": 2,
+        "product_type": "Watch",
+        "description": "Premium pre-owned luxury watch featuring a sophisticated green dial and stainless steel bracelet.",
+        "condition": "Like New",
+        "price": "150000.00",
+        "product_code": "TCV-WT-001",
+        "size": "41 mm",
+        "color": "Silver and Green",
+        "material": "Stainless Steel",
+        "model": "Datejust",
+        "year": 2023,
+        "included_accessories": "Original box and warranty card",
+        "condition_notes": "Excellent appearance with minimal signs of wear.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T07:52:45.672Z",
+        "updated_at": "2027-01-01T08:09:06.043Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+        "name": "Designer Floral Embroidered Blazer",
+        "designer": "Gucci",
+        "category": 3,
+        "product_type": "Blazer",
+        "description": "Elegant designer blazer featuring floral embroidery and a premium tailored finish.",
+        "condition": "Excellent",
+        "price": "18500.00",
+        "product_code": "TCV-CL-001",
+        "size": "Medium",
+        "color": "White",
+        "material": "Cotton Blend",
+        "model": "Floral Embroidered Blazer",
+        "year": 2022,
+        "included_accessories": "Original garment cover",
+        "condition_notes": "Carefully maintained with no visible damage.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T07:55:55.601Z",
+        "updated_at": "2027-01-01T07:55:55.601Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+        "name": "Golden Strappy Heels",
+        "designer": "Jimmy Choo",
+        "category": 4,
+        "product_type": "High Heels",
+        "description": "Elegant golden designer heels with delicate straps and a luxurious metallic finish.",
+        "condition": "Good",
+        "price": "12500.00",
+        "product_code": "TCV-FW-001",
+        "size": "38 EU",
+        "color": "Gold",
+        "material": "Metallic Leather",
+        "model": "Strappy Heels",
+        "year": 2023,
+        "included_accessories": "Original shoe box and dust bags",
+        "condition_notes": "Minor wear on the soles, overall good condition.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T07:57:42.513Z",
+        "updated_at": "2027-01-01T07:57:42.513Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 5,
+    "fields": {
+        "name": "Nike Air Force 1 White Sneakers",
+        "designer": "Nike",
+        "category": 4,
+        "product_type": "Sneakers",
+        "description": "Premium Nike Air Force 1 Low sneakers featuring a clean all-white design, signature Swoosh detailing and a classic lace-up closure. Designed with a comfortable cushioned sole and timeless streetwear styling, these sneakers are ideal for everyday wear and casual occasions.",
+        "condition": "Like New",
+        "price": "20000.00",
+        "product_code": "FW-001",
+        "size": "UK 8",
+        "color": "White",
+        "material": "Leather",
+        "model": "Air Force 1 Low",
+        "year": 2024,
+        "included_accessories": "Original shoelaces",
+        "condition_notes": "Well-maintained appearance with a clean white finish and minimal visible signs of wear.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T08:59:40.641Z",
+        "updated_at": "2027-01-01T10:04:20.878Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 6,
+    "fields": {
+        "name": "Elegant Black Embellished Evening Gown",
+        "designer": "Designer Collection",
+        "category": 3,
+        "product_type": "Evening Gown",
+        "description": "An exquisite black designer evening gown featuring intricate embellishments, a sculptural pleated neckline, and a dramatic flowing tulle train. Its elegant silhouette and luxurious detailing make it an exceptional choice for gala dinners, formal celebrations, and exclusive evening events.",
+        "condition": "Like New",
+        "price": "45000.00",
+        "product_code": "DC-001",
+        "size": "Medium",
+        "color": "Black",
+        "material": "Tulle and embellished fabric",
+        "model": "Couture Evening Gown",
+        "year": 2025,
+        "included_accessories": "Matching gloves",
+        "condition_notes": "Beautifully maintained gown with carefully preserved embellishments and no visible major damage.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T09:02:42.642Z",
+        "updated_at": "2027-01-01T09:02:42.642Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 7,
+    "fields": {
+        "name": "Premium Gold Chronograph Watch",
+        "designer": "Luxury Collection",
+        "category": 2,
+        "product_type": "Chronograph Watch",
+        "description": "A sophisticated gold-tone chronograph watch featuring a striking metallic dial, multiple subdials, and a polished metal bracelet. Its refined design and luxurious finish make it a timeless accessory for formal occasions and premium everyday styling.",
+        "condition": "Excellent",
+        "price": "55000.00",
+        "product_code": "LW-001",
+        "size": "42 mm",
+        "color": "Gold",
+        "material": "Gold-tone Stainless Steel",
+        "model": "Classic Chronograph",
+        "year": 2024,
+        "included_accessories": "Watch box",
+        "condition_notes": "Excellent overall appearance with a polished finish and minimal visible signs of use.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T09:04:42.610Z",
+        "updated_at": "2027-01-01T09:04:42.610Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 8,
+    "fields": {
+        "name": "Chanel Black Quilted Classic Flap Bag",
+        "designer": "Chanel",
+        "category": 1,
+        "product_type": "Shoulder Bag",
+        "description": "An elegant black quilted designer shoulder bag featuring a diamond-stitched exterior, signature interlocking CC-style clasp, and gold-tone chain strap. Its timeless silhouette and luxurious detailing make it a sophisticated accessory for both everyday styling and special occasions.",
+        "condition": "Excellent",
+        "price": "285000.00",
+        "product_code": "DH-001",
+        "size": "Medium",
+        "color": "Black",
+        "material": "Leather",
+        "model": "Classic Flap",
+        "year": 2023,
+        "included_accessories": "Dust bag",
+        "condition_notes": "Well-preserved quilted exterior with attractive gold-tone hardware and minimal visible wear.",
+        "is_active": true,
+        "in_stock": true,
+        "created_at": "2027-01-01T09:08:57.191Z",
+        "updated_at": "2027-01-01T09:08:57.191Z"
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 1,
+    "fields": {
+        "product": 1,
+        "image": "products/handbag1.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 2,
+    "fields": {
+        "product": 2,
+        "image": "products/watch2.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 3,
+    "fields": {
+        "product": 3,
+        "image": "products/clothing2.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 4,
+    "fields": {
+        "product": 4,
+        "image": "products/footwear2.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 5,
+    "fields": {
+        "product": 6,
+        "image": "products/clothing1.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 6,
+    "fields": {
+        "product": 7,
+        "image": "products/watch1.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 7,
+    "fields": {
+        "product": 8,
+        "image": "products/handbag2.jpg",
+        "is_primary": false
+    }
+},
+{
+    "model": "catalog.productimage",
+    "pk": 8,
+    "fields": {
+        "product": 5,
+        "image": "products/footwear1.jpg",
+        "is_primary": false
+    }
+}
+]

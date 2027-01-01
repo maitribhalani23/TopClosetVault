@@ -1,4 +1,6 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from django.db.models import Q
+from catalog.models import Category, Product
 
 
 def home(request):
@@ -21,187 +23,114 @@ def support(request):
     return render(request, 'support.html')
 
 
-def get_collections():
-
-    collections = {
-
-        'handbags': {
-            'title': 'Designer Handbags',
-            'description': 'Timeless accessories',
-            'products': [
-                {
-                    'name': 'Classic Brown Handbag',
-                    'brand': 'Designer Collection',
-                    'price': 25000,
-                    'condition': 'Excellent',
-                    'image': 'images/handbags/handbag1.jpg'
-                },
-                {
-                    'name': 'Classic Black Handbag',
-                    'brand': 'Designer Collection',
-                    'price': 32000,
-                    'condition': 'Like New',
-                    'image': 'images/handbags/handbag2.jpg'
-                }
-            ]
-        },
-
-        'watches': {
-            'title': 'Luxury Watches',
-            'description': 'Exceptional timepieces',
-            'products': [
-                {
-                    'name': 'Classic Gold Watch',
-                    'brand': 'Luxury Collection',
-                    'price': 45000,
-                    'condition': 'Excellent',
-                    'image': 'images/watches/watch1.jpg'
-                },
-                {
-                    'name': 'Silver Blue Dial Watch',
-                    'brand': 'Luxury Collection',
-                    'price': 58000,
-                    'condition': 'Like New',
-                    'image': 'images/watches/watch2.jpg'
-                }
-            ]
-        },
-
-        'clothing': {
-            'title': 'Designer Clothing',
-            'description': 'Elevated fashion',
-            'products': [
-                {
-                    'name': 'Elegant Black Dress',
-                    'brand': 'Designer Collection',
-                    'price': 18000,
-                    'condition': 'Excellent',
-                    'image': 'images/clothing/clothing1.jpg'
-                },
-                {
-                    'name': 'Premium Beige Blazer',
-                    'brand': 'Designer Collection',
-                    'price': 22000,
-                    'condition': 'Like New',
-                    'image': 'images/clothing/clothing2.jpg'
-                }
-            ]
-        },
-
-        'footwear': {
-            'title': 'Luxury Footwear',
-            'description': 'Signature styles',
-            'products': [
-                {
-                    'name': 'Premium White Sneakers',
-                    'brand': 'Luxury Collection',
-                    'price': 15000,
-                    'condition': 'Excellent',
-                    'image': 'images/footwear/footwear1.jpg'
-                },
-                {
-                    'name': 'Luxury Black Heels',
-                    'brand': 'Luxury Collection',
-                    'price': 19000,
-                    'condition': 'Like New',
-                    'image': 'images/footwear/footwear2.jpg'
-                }
-            ]
-        }
-
-    }
-
-    # Assign a unique ID within each collection
-    for collection_data in collections.values():
-        for index, product in enumerate(collection_data['products']):
-            product['id'] = index
-
-    return collections
-
-
+# Collection Page
 def collection(request, category):
 
-    collections = get_collections()
+    collection_data = get_object_or_404(
+        Category,
+        slug=category
+    )
 
-    collection_data = collections.get(category)
-
-    if collection_data is None:
-        return render(request, 'home.html')
+    products = Product.objects.filter(
+        category=collection_data,
+        is_active=True
+    )
 
     query = request.GET.get('search', '').strip()
     condition = request.GET.get('condition', '')
     brand = request.GET.get('brand', '')
     price = request.GET.get('price', '')
 
-    # Search by name or brand
+    # Search by product name or designer
     if query:
-        collection_data['products'] = [
-            product for product in collection_data['products']
-            if query.lower() in product['name'].lower()
-            or query.lower() in product['brand'].lower()
-        ]
+        products = products.filter(
+            Q(name__icontains=query) |
+            Q(designer__icontains=query) |
+            Q(product_code__icontains=query)
+        )
 
     # Filter by condition
     if condition:
-        collection_data['products'] = [
-            product for product in collection_data['products']
-            if product['condition'] == condition
-        ]
+        products = products.filter(condition=condition)
 
-    # Filter by brand
+    # Filter by designer
     if brand:
-        collection_data['products'] = [
-            product for product in collection_data['products']
-            if product['brand'] == brand
-        ]
+        products = products.filter(designer=brand)
 
     # Filter by price
-    if price == 'low':
-        collection_data['products'] = [
-            product for product in collection_data['products']
-            if product['price'] < 20000
-        ]
 
-    elif price == 'medium':
-        collection_data['products'] = [
-            product for product in collection_data['products']
-            if 20000 <= product['price'] <= 50000
-        ]
+    if price == 'under_10000':
+        products = products.filter(price__lt=10000)
 
-    elif price == 'high':
-        collection_data['products'] = [
-            product for product in collection_data['products']
-            if product['price'] > 50000
-        ]
+    elif price == '10000_25000':
+        products = products.filter(
+            price__gte=10000,
+            price__lt=25000
+    )
+
+    elif price == '25000_50000':
+        products = products.filter(
+            price__gte=25000,
+            price__lt=50000
+    )
+
+    elif price == '50000_100000':
+        products = products.filter(
+            price__gte=50000,
+            price__lte=100000
+    )
+
+    elif price == 'above_100000':
+        products = products.filter(price__gt=100000)
+
+    # Get available designers
+    designers = Product.objects.filter(
+        category=collection_data,
+        is_active=True
+    ).order_by('designer').values_list(
+        'designer', flat=True
+    ).distinct()
 
     return render(request, 'collection.html', {
         'collection': collection_data,
+        'products': products,
         'category': category,
         'query': query,
         'condition': condition,
         'brand': brand,
-        'price': price
+        'price': price,
+        'designers': designers
     })
 
 
+# Product Details Page
 def product_details(request, category, product_id):
 
-    collections = get_collections()
+    collection_data = get_object_or_404(
+        Category,
+        slug=category
+    )
 
-    collection_data = collections.get(category)
+    product = get_object_or_404(
+        Product,
+        id=product_id,
+        category=collection_data,
+        is_active=True
+    )
 
-    if collection_data is None:
-        return render(request, 'home.html')
+    images = product.images.all()
 
-    products = collection_data['products']
+    primary_image = images.filter(
+        is_primary=True
+    ).first()
 
-    if product_id < 0 or product_id >= len(products):
-        return render(request, 'home.html')
-
-    product = products[product_id]
+    if not primary_image:
+        primary_image = images.first()
 
     return render(request, 'product_details.html', {
         'product': product,
         'category': category,
-        'collection': collection_data
+        'collection': collection_data,
+        'images': images,
+        'primary_image': primary_image
     })

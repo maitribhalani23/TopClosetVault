@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-{{ collection.title }} | TopClosetVault
+{{ collection.name }} | TopClosetVault
 {% endblock %}
 
 {% block content %}
@@ -13,9 +13,9 @@
         THE LUXURY RESALE COLLECTION
     </span>
 
-    <h1>{{ collection.title }}</h1>
+    <h1>{{ collection.name }}</h1>
 
-    <p>{{ collection.description }}</p>
+    <p>Explore our authenticated luxury collection.</p>
 
 </section>
 
@@ -29,7 +29,7 @@
                 CURATED FOR YOU
             </span>
 
-            <h2>Explore {{ collection.title }}</h2>
+            <h2>Explore {{ collection.name }}</h2>
 
             <p>Discover our curated luxury products.</p>
 
@@ -43,6 +43,8 @@
                    name="search"
                    placeholder="Search products..."
                    value="{{ query }}">
+
+            <!-- Condition Filter -->
 
             <select name="condition">
 
@@ -58,44 +60,70 @@
                     Like New
                 </option>
 
+                <option value="Good"
+                    {% if condition == 'Good' %}selected{% endif %}>
+                    Good
+                </option>
+
+                <option value="Fair"
+                    {% if condition == 'Fair' %}selected{% endif %}>
+                    Fair
+                </option>
+
             </select>
+
+            <!-- Designer Filter -->
 
             <select name="brand">
 
                 <option value="">All Brands</option>
 
-                <option value="Designer Collection"
-                    {% if brand == 'Designer Collection' %}selected{% endif %}>
-                    Designer Collection
-                </option>
+                {% for designer in designers %}
 
-                <option value="Luxury Collection"
-                    {% if brand == 'Luxury Collection' %}selected{% endif %}>
-                    Luxury Collection
-                </option>
+                    <option value="{{ designer }}"
+                        {% if brand == designer %}selected{% endif %}>
+
+                        {{ designer }}
+
+                    </option>
+
+                {% endfor %}
 
             </select>
+
+
+            <!-- Price Filter -->
 
             <select name="price">
 
-                <option value="">All Prices</option>
+            <option value="">All Prices</option>
 
-                <option value="low"
-                    {% if price == 'low' %}selected{% endif %}>
-                    Under ₹20,000
+                <option value="under_10000"
+                {% if price == 'under_10000' %}selected{% endif %}>
+                Under ₹10,000
                 </option>
 
-                <option value="medium"
-                    {% if price == 'medium' %}selected{% endif %}>
-                    ₹20,000 - ₹50,000
+                <option value="10000_25000"
+                {% if price == '10000_25000' %}selected{% endif %}>
+                ₹10,000 - ₹25,000
                 </option>
 
-                <option value="high"
-                    {% if price == 'high' %}selected{% endif %}>
-                    Above ₹50,000
+                <option value="25000_50000"
+                {% if price == '25000_50000' %}selected{% endif %}>
+                ₹25,000 - ₹50,000
                 </option>
 
-            </select>
+                <option value="50000_100000"
+                {% if price == '50000_100000' %}selected{% endif %}>
+                 ₹50,000 - ₹1,00,000
+                </option>
+
+                <option value="above_100000"
+                {% if price == 'above_100000' %}selected{% endif %}>
+                Above ₹1,00,000
+            </option>
+
+        </select>
 
             <button type="submit">
                 Search & Filter
@@ -111,41 +139,53 @@
 
         <div class="product-grid">
 
-            {% for product in collection.products %}
+            {% for product in products %}
 
-            <a href="{% url 'product_details' category product.id %}"
-               class="product-link">
+                <a href="{% url 'product_details' category product.id %}"
+                   class="product-link">
 
-                <div class="product-card">
+                    <div class="product-card">
 
-                    <img src="{% static product.image %}"
-                         alt="{{ product.name }}">
+                        {% with product.images.first as image %}
 
-                    <div class="product-content">
+                            {% if image %}
 
-                        <span class="product-brand">
-                            {{ product.brand }}
-                        </span>
+                                <img src="{{ image.image.url }}"
+                                     alt="{{ product.name }}">
 
-                        <h3>{{ product.name }}</h3>
+                            {% else %}
 
-                        <p class="product-condition">
-                            Condition: {{ product.condition }}
-                        </p>
+                                <p>Image not available</p>
 
-                        <p class="product-price">
-                            ₹{{ product.price }}
-                        </p>
+                            {% endif %}
+
+                        {% endwith %}
+
+                        <div class="product-content">
+
+                            <span class="product-brand">
+                                {{ product.designer }}
+                            </span>
+
+                            <h3>{{ product.name }}</h3>
+
+                            <p class="product-condition">
+                                Condition: {{ product.condition }}
+                            </p>
+
+                            <p class="product-price">
+                                ₹{{ product.price }}
+                            </p>
+
+                        </div>
 
                     </div>
 
-                </div>
-
-            </a>
+                </a>
 
             {% empty %}
 
-            <p>No products found.</p>
+                <p>No products found.</p>
 
             {% endfor %}
 

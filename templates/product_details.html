@@ -8,47 +8,168 @@
 {% block content %}
 
 <section class="page-heading">
+
     <span class="eyebrow">PRODUCT DETAILS</span>
+
     <h1>{{ product.name }}</h1>
+
 </section>
 
 <section class="page-content">
+
     <div class="container">
+
         <div class="row g-4">
+
+            <!-- Main Product Image -->
 
             <div class="col-md-6">
 
-                <img src="{% static product.image %}"
-                     alt="{{ product.name }}"
-                     class="detail-image">
+                {% if primary_image %}
+
+                    <img src="{{ primary_image.image.url }}"
+                         alt="{{ product.name }}"
+                         class="detail-image">
+
+                {% else %}
+
+                    <p>Image not available.</p>
+
+                {% endif %}
 
             </div>
 
+            <!-- Product Information -->
+
             <div class="col-md-6">
+
                 <div class="detail-content">
 
                     <span class="product-brand">
-                        {{ product.brand }}
+                        {{ product.designer }}
                     </span>
 
                     <h2>{{ product.name }}</h2>
-
-                    <p>Condition: {{ product.condition }}</p>
 
                     <p class="product-price">
                         ₹{{ product.price }}
                     </p>
 
+                    <hr>
+
+                    <h4>Product Description</h4>
+
+                    <p>{{ product.description }}</p>
+
+                    <hr>
+
+                    <h4>Product Information</h4>
+
+                    <p>
+                        <strong>Designer:</strong>
+                        {{ product.designer }}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ product.category.name }}
+                    </p>
+
+                    <p>
+                        <strong>Product Type:</strong>
+                        {{ product.product_type }}
+                    </p>
+
+                    <p>
+                        <strong>Product Code:</strong>
+                        {{ product.product_code }}
+                    </p>
+
+                    <p>
+                        <strong>Condition:</strong>
+                        {{ product.condition }}
+                    </p>
+
+                    {% if product.size %}
+                        <p>
+                            <strong>Size:</strong>
+                            {{ product.size }}
+                        </p>
+                    {% endif %}
+
+                    {% if product.color %}
+                        <p>
+                            <strong>Color:</strong>
+                            {{ product.color }}
+                        </p>
+                    {% endif %}
+
+                    {% if product.material %}
+                        <p>
+                            <strong>Material:</strong>
+                            {{ product.material }}
+                        </p>
+                    {% endif %}
+
+                    {% if product.model %}
+                        <p>
+                            <strong>Model:</strong>
+                            {{ product.model }}
+                        </p>
+                    {% endif %}
+
+                    {% if product.year %}
+                        <p>
+                            <strong>Year:</strong>
+                            {{ product.year }}
+                        </p>
+                    {% endif %}
+
+                    {% if product.included_accessories %}
+                        <p>
+                            <strong>Included Accessories:</strong>
+                            {{ product.included_accessories }}
+                        </p>
+                    {% endif %}
+
+                    {% if product.condition_notes %}
+                        <p>
+                            <strong>Condition Notes:</strong>
+                            {{ product.condition_notes }}
+                        </p>
+                    {% endif %}
+
+                    {% if product.in_stock %}
+
+                        <p style="color: green;">
+                            In Stock
+                        </p>
+
+                    {% else %}
+
+                        <p style="color: red;">
+                            Out of Stock
+                        </p>
+
+                    {% endif %}
+
+                    <hr>
+
                     <a href="{% url 'collection' category %}"
                        class="premium-btn">
+
                         ← Back to Collection
+
                     </a>
 
                 </div>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 {% endblock %}
