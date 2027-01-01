@@ -572,6 +572,130 @@ body {
     margin-top: 20px;
 }
 
+/* Main Product Image */
 
+.main-image-container {
+    width: 100%;
+    background-color: #f7f4ee;
+    border-radius: 12px;
+    overflow: hidden;
+}
 
+.main-image-container .detail-image {
+    width: 100%;
+    height: 450px;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+}
 
+/* ===================================
+   PRODUCT DETAILS IMAGE GALLERY
+=================================== */
+
+.main-image-container {
+    width: 100%;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f7f4ee;
+    border: 1px solid #ded8ce;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Main Product Image */
+
+.main-image-container .detail-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+/* Thumbnail Gallery */
+
+.thumbnail-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* Thumbnail Button */
+
+.thumbnail-button {
+    width: 100%;
+    height: 85px;
+    padding: 4px;
+    border: 2px solid #ded8ce;
+    border-radius: 6px;
+    background-color: #ffffff;
+    cursor: pointer;
+    overflow: hidden;
+    display: block;
+    transition: border-color 0.3s ease;
+}
+
+/* Thumbnail Images */
+
+.thumbnail-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border: none;
+    border-radius: 3px;
+}
+
+/* Selected Thumbnail */
+
+.thumbnail-button.active {
+    border: 2px solid #b58b46;
+}
+
+/* Hover Effect */
+
+.thumbnail-button:hover {
+    border-color: #b58b46;
+}
+
+/* Product Information */
+
+.detail-content {
+    height: auto;
+    min-height: 0;
+}
+
+/* Tablet and Mobile */
+
+@media (max-width: 767px) {
+
+    .main-image-container {
+        height: 320px;
+    }
+
+    .thumbnail-gallery {
+        gap: 6px;
+    }
+
+    .thumbnail-button {
+        height: 65px;
+    }
+
+}
+
+/* Collection Product Images */
+
+.collection-product-image {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    background-color: #f7f4ee;
+    display: block;
+}
