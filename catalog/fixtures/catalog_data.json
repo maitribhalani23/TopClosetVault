@@ -35,8 +35,8 @@
     "model": "catalog.product",
     "pk": 1,
     "fields": {
-        "name": "Hermès Birkin 30",
-        "designer": "Hermès",
+        "name": "Hermï¿½s Birkin 30",
+        "designer": "Hermï¿½s",
         "category": 1,
         "product_type": "Handbag",
         "description": "Elegant pre-owned designer handbag with premium leather craftsmanship and gold-tone hardware.",
